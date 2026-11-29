@@ -1,0 +1,46 @@
+# Public sources to be harmonized into the project schema.
+# `paired: false` means samples cannot be joined frame-by-frame across datasets.
+datasets:
+  emg2pose_mini:
+    local_root: data/raw/emg2pose_dataset_mini
+    modalities: [emg, hand_pose]
+    labels: [joint_angles]
+    paired: true
+    status: downloaded
+    license: CC-BY-NC-SA-4.0
+  ninapro_db2:
+    local_root: data/raw/ninapro_db2
+    modalities: [emg, imu, glove, finger_force]
+    labels: [joint_angles, finger_force]
+    paired: true
+    status: pending_download
+  egoemg:
+    local_root: data/raw/egoemg
+    modalities: [emg, imu, egocentric_rgb, rgbd, hand_pose, object_masks]
+    labels: [joint_angles, object_identity]
+    paired: true
+    status: pending_download
+  egopressure:
+    local_root: data/raw/egopressure
+    modalities: [egocentric_rgb, rgbd, hand_pose, pressure_map]
+    labels: [contact_map, pressure_map]
+    paired: true
+    status: pending_download
+  forearm_ultrasound:
+    local_root: data/raw/forearm_ultrasound
+    modalities: [ultrasound]
+    labels: [gesture]
+    paired: true
+    status: pending_download
+
+unified_targets:
+  - joint_angles_rad
+  - fingertip_position_m
+  - contact_probability
+  - normal_force_n
+  - shear_force_n
+
+training_policy:
+  raw_concatenation: false
+  fusion: late_fusion_with_missing_modality_masks
+  split: subject_disjoint

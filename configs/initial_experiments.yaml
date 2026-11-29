@@ -1,0 +1,37 @@
+project: physical-interaction-reconstruction
+
+datasets:
+  physionet_hand_kinematics_semg:
+    role: primary_force_baseline
+    modalities: [high_density_emg, hand_kinematics, finger_press_force]
+    download: manual
+  ninapro_db2:
+    role: cross_dataset_validation
+    modalities: [semg, imu, cyberglove, finger_force]
+    download: manual
+  emg2pose:
+    role: pose_pretraining
+    modalities: [wrist_semg, mocap_hand_pose]
+    download: manual
+
+tasks:
+  - name: emg_to_pose
+    target: hand_joint_angles
+    metrics: [mae_degrees, rmse_degrees]
+  - name: emg_to_force
+    target: per_finger_press_force
+    metrics: [mae_newtons, rmse_newtons, correlation]
+  - name: emg_pose_to_force
+    target: per_finger_press_force
+    metrics: [mae_newtons, rmse_newtons, correlation]
+
+evaluation:
+  split: leave_one_subject_out
+  calibration_seconds: [0, 60]
+  report_by: [subject, finger, force_level, gesture]
+
+model:
+  sampling_hz: 200
+  window_ms: 500
+  stride_ms: 50
+  baseline: temporal_cnn
